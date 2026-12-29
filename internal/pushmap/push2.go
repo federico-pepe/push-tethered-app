@@ -8,7 +8,7 @@ import "encoding/json"
 // column, transport, modes, views, encoders. Only the entries below differ, so
 // this file holds *deltas*, not a second full table. Use ButtonNameFor.
 //
-// Coverage: Push 2 75/80 CC and 12/14 touch notes; Push 3 87/87 and 13/13,
+// Coverage: Push 2 75/76 CC and 12/14 touch notes; Push 3 87/87 and 13/13,
 // both with zero unknowns (§10.6, §12).
 
 // Push 2 controls that core/push3's table does not describe correctly.
@@ -17,8 +17,10 @@ import "encoding/json"
 // push3Extra. A mapping engine must resolve CC numbers per device, not globally.
 var push2Extra = map[byte]string{
 	15:  "Swing encoder turn", // relative encoder; on Push 3 this CC is a button
-	52:  "Master",             // Push 3 uses CC 28 for "Select (main)"
-	53:  "Stop Clip",          // Push 3 uses CC 29 for "Stop Clips"
+	28:  "Master",             // same CC as Push 3's "Select (main)"
+	29:  "Stop Clip",          // same CC as Push 3's "Stop Clips"
+	52:  "Add Device",         // not on Push 3
+	53:  "Add Track",          // not on Push 3
 	87:  "New",                // Push 3 uses CC 92 for New
 	111: "Browse",             // Push 3 uses this CC for the volume encoder press
 }
@@ -38,7 +40,17 @@ var push3Extra = map[byte]string{
 // push2Absent lists Push 3 CCs that Push 2 has no control for. Derived from
 // Push 3 having these controls physically and Push 2 not; it is not a claim
 // that each was individually probed on Push 2 and found silent.
+//
+// Checked 2026-12-29 against Ableton's Push2-map.json
+// (github.com/Ableton/push-interface): the names now cover exactly the CCs
+// listed there. Until then 52 and 53 were wrongly named Master and Stop Clip,
+// and 32, 33, 34 and 65 were wrongly given Push 3's names. 28, 29, 52 and 53
+// were then confirmed by pressing them on a Push 2.
 var push2Absent = map[byte]bool{
+	32: true, // Add
+	33: true, // Swap
+	34: true, // Session View
+	65: true, // Capture
 	70: true, // jog wheel turn
 	80: true, // Set
 	81: true, // Help

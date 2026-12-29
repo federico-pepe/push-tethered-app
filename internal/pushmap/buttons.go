@@ -11,7 +11,7 @@ import (
 // rather than duplicating it: if a constant changes upstream, this follows.
 //
 // Every entry has been exercised on tethered hardware: 87/87 CCs confirmed on
-// Push 3, 75/80 on Push 2, zero unknowns on either (§10.6, §12). CC 15 and
+// Push 3, 75/76 on Push 2, zero unknowns on either (§10.6, §12). CC 15 and
 // CC 111 are Push 3 additions living in push2.go's push3Extra, because they
 // mean different things on the two devices.
 var buttonNames = map[byte]string{
