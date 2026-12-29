@@ -7,6 +7,10 @@ between minor versions).
 
 ## [Unreleased]
 
+### Fixed
+
+- Push 2 button names: CC 28 is Master, 29 is Stop Clip, 52 is Add Device and 53 is Add Track. CC 32, 33, 34 and 65 have no name on Push 2, because it does not have these buttons. The names are now the same set as in Ableton's published Push 2 map.
+
 ## [0.2.8-alpha] - 2026-11-04
 
 ### Added

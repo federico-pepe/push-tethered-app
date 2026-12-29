@@ -895,6 +895,11 @@ modes, views, Shift/Select, octave and page, and encoders 1-8 at CC 71-78.
 
 Five controls differ, now in `internal/pushmap/push2.go` as deltas:
 
+> **Correction, 2026-12-29:** the rows for CC 52 and 53 are wrong. Ableton's own
+> map (`Push2-map.json` in Ableton/push-interface) says 28 = Master, 29 = Stop,
+> 52 = Add Device, 53 = Add Track. Push 2 also has no CC 32, 33, 34 and 65, so
+> it has 76 CCs, not 80. It lists 45 = Right and 47 = Down, as Push 3.
+
 | CC | Push 2 | Push 3 |
 |---|---|---|
 | 15 | **Swing encoder** | no such control |

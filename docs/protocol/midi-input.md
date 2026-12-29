@@ -267,7 +267,7 @@ screen. CC 20–22 are below (full map in upstream
 [push3-button-map.md](https://github.com/federico-pepe/ableton-push-hack/blob/main/docs/push3-button-map.md)).
 
 **The button map is complete:** Push 3 has 87/87 CC and 13/13 touch. Push
-2 has 75/80 CC and 12/14 touch. There are zero unknowns on either device.
+2 has 75/76 CC and 12/14 touch. There are zero unknowns on either device.
 
 Two CCs differ per device. Always resolve them with
 `pushmap.ButtonNameFor` / `IsRelativeEncoderCCFor` and a known device:
